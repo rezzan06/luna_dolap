@@ -125,5 +125,4 @@ app.post("/api/yorumlar", function (req, res) {
 
 app.listen(PORT, function () {
   console.log("Sunucu calisiyor: http://localhost:" + PORT);
->>>>>>> fbea269 (Luna Dolap final projesi)
 });
