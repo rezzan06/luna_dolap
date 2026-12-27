@@ -1,4 +1,3 @@
-<<<<<<< HEAD
 {
   "name": "kapsul-butik",
   "version": "1.0.0",
@@ -10,17 +9,4 @@
     "express": "^4.21.0",
     "sqlite3": "^5.1.7"
   }
-=======
-{
-  "name": "kapsul-butik",
-  "version": "1.0.0",
-  "main": "server.js",
-  "scripts": {
-    "start": "node server.js"
-  },
-  "dependencies": {
-    "express": "^4.21.0",
-    "sqlite3": "^5.1.7"
-  }
->>>>>>> fbea269 (Luna Dolap final projesi)
 }
