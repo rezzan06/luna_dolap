@@ -231,6 +231,4 @@ db.serialize(function () {
     }
   });
 });
-
->>>>>>> fbea269 (Luna Dolap final projesi)
 module.exports = db;
