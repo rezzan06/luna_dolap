@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kombin Önerici</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="ortak.css">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%232b2118'/%3E%3Cpath d='M41 14a20 20 0 1 0 9 36 17 17 0 1 1-9-36z' fill='%23e6ccb2'/%3E%3C/svg%3E">
+</head>
+<body class="container py-4">
+  <header>
+  <h1><i class="fa-regular fa-gem"></i> Luna Dolap</h1>
+  <span class="slogan">Bir Dokunuş, Bin Duruş</span>
+  <nav aria-label="Ana Menü">
+    <ul>
+      <li><a href="index.html">Vitrin</a></li>
+      <li><a href="urunler.html">Giyim</a></li>
+      <li><a href="aksesuar.html">Aksesuar</a></li>
+      <li><a href="sepet.html">Sepet</a></li>
+      <li><a href="odeme.html">Ödeme</a></li>
+      <li><a href="siparis.html">Sipariş</a></li>
+      <li><a href="uyelik.html">Kişisel Bilgiler</a></li>
+    </ul>
+  </nav>
+</header>
+
+
+  <form id="kombinForm" class="row g-3 mb-4">
+    <div class="col-md-4">
+      <label for="ustSec" class="form-label">Üst Parça</label>
+      <select id="ustSec" class="form-select">
+        <option>Beyaz Tişört</option>
+        <option>Siyah Gömlek</option>
+        <option>Gri Triko</option>
+      </select>
+    </div>
+    <div class="col-md-4">
+      <label for="altSec" class="form-label">Alt Parça</label>
+      <select id="altSec" class="form-select">
+        <option>Koyu Jean</option>
+        <option>Kumaş Pantolon</option>
+        <option>Midi Etek</option>
+      </select>
+    </div>
+    <div class="col-md-4">
+      <label for="disSec" class="form-label">Dış Parça</label>
+      <select id="disSec" class="form-select">
+        <option>Yok</option>
+        <option>Trençkot</option>
+        <option>Hırka</option>
+      </select>
+    </div>
+    <div class="col-12">
+      <button type="submit" class="btn btn-primary">Kombin Göster</button>
+    </div>
+  </form>
+
+  <div id="kombinSonuc" class="alert alert-info">Parçaları seçip butona basın.</div>
+
+  <script>
+    document.getElementById("kombinForm").addEventListener("submit", function (e) {
+      e.preventDefault();
+      const ust = document.getElementById("ustSec").value;
+      const alt = document.getElementById("altSec").value;
+      const dis = document.getElementById("disSec").value;
+      document.getElementById("kombinSonuc").innerHTML =
+        `<strong>Seçilen Kombin:</strong> ${ust} + ${alt} + ${dis}`;
+    });
+  </script>
+  <div id="lunaPanel" style="display:none; position:fixed; right:15px; bottom:70px; width:280px; background:#fbf8f3; border:1px solid #6f4e37; padding:10px; z-index:999;">
+  <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+    <b>Luna Asistan</b>
+    <button id="lunaKapat" type="button" style="background:#6f4e37; color:#fff; border:none; padding:2px 8px;">&times;</button>
+  </div>
+  <div id="lunaCikti" style="background:#efe7dc; padding:6px; font-size:13px; margin-bottom:8px;">
+    Yazabilir veya "Luna" diyebilirsin.
+  </div>
+  <div style="display:flex; gap:6px; margin-bottom:8px;">
+    <input id="lunaGirdi" type="text" placeholder="Komut yaz..." style="flex:1; padding:5px;">
+    <button id="lunaGonderBtn" type="button" style="background:#6f4e37; color:#fff; border:none; padding:5px 10px;">Git</button>
+  </div>
+  <button id="lunaSesBtn" type="button" style="width:100%; background:#6f4e37; color:#fff; border:none; padding:6px;">
+    Sesli Dinle ("Luna")
+  </button>
+</div>
+</body>
+</html>

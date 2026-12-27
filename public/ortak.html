@@ -1,0 +1,66 @@
+var lunaBtn = document.getElementById("lunaBtn");
+var lunaPanel = document.getElementById("lunaPanel");
+var lunaSesBtn = document.getElementById("lunaSesBtn");
+var lunaGonderBtn = document.getElementById("lunaGonderBtn");
+var lunaGirdi = document.getElementById("lunaGirdi");
+var lunaCikti = document.getElementById("lunaCikti");
+
+if (lunaBtn && lunaPanel) {
+  lunaBtn.addEventListener("click", function () {
+    lunaPanel.style.display = lunaPanel.style.display === "block" ? "none" : "block";
+  });
+}
+
+function komutIsle(metin) {
+  var k = metin.toLowerCase().trim();
+  if (lunaPanel) lunaPanel.style.display = "block";
+
+  if (k.indexOf("luna") !== -1 && lunaCikti) {
+    lunaCikti.innerHTML = "Dinliyorum! 'sepet', 'ödeme', 'kıyafet', 'aksesuar', 'kapsül', 'ayın kombini' diyebilirsin.";
+  }
+
+  if (k.indexOf("ayın") !== -1) {
+    window.open("manken.html?ayin=1", "_blank");
+  } else if (k.indexOf("sepet") !== -1) {
+    window.location.href = "sepet.html";
+  } else if (k.indexOf("ödeme") !== -1 || k.indexOf("odeme") !== -1) {
+    window.location.href = "odeme.html";
+  } else if (k.indexOf("aksesuar") !== -1) {
+    window.location.href = "aksesuar.html";
+  } else if (k.indexOf("kapsül") !== -1 || k.indexOf("kapsul") !== -1) {
+    window.open("kapsul-dolap.html", "_blank");
+  } else if (k.indexOf("kıyafet") !== -1 || k.indexOf("kiyafet") !== -1) {
+    window.location.href = "urunler.html";
+  } else if (k.indexOf("sipariş") !== -1 || k.indexOf("siparis") !== -1) {
+    window.location.href = "siparis.html";
+  } else if (k.indexOf("yorum") !== -1) {
+    window.location.href = "yorumlar.html";
+  }
+}
+
+if (lunaGonderBtn && lunaGirdi) {
+  lunaGonderBtn.addEventListener("click", function () {
+    if (lunaGirdi.value !== "") {
+      komutIsle(lunaGirdi.value);
+      lunaGirdi.value = "";
+    }
+  });
+}
+
+if (lunaSesBtn) {
+  lunaSesBtn.addEventListener("click", function () {
+    var SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+    if (!SR) {
+      alert("Tarayıcı sesli komutu desteklemiyor.");
+      return;
+    }
+    var tanima = new SR();
+    tanima.lang = "tr-TR";
+    tanima.onresult = function (e) {
+      var soz = e.results[0][0].transcript;
+      if (lunaCikti) lunaCikti.innerHTML = "Duyulan: " + soz;
+      komutIsle(soz);
+    };
+    tanima.start();
+  });
+}

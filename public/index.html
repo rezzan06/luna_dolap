@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Luna Dolap - Vitrin</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="ortak.css">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%232b2118'/%3E%3Cpath d='M41 14a20 20 0 1 0 9 36 17 17 0 1 1-9-36z' fill='%23e6ccb2'/%3E%3C/svg%3E">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background-color: #f5f0e8;
+      color: #222;
+      font-family: Arial, sans-serif;
+    }
+
+    header {
+      background-color: #2b2118;
+      color: white;
+      padding: 15px;
+      position: sticky;
+      top: 0;
+      z-index: 900;
+    }
+
+    .slogan {
+      color: #e6ccb2;
+      font-size: 14px;
+      display: block;
+      margin-bottom: 10px;
+    }
+
+    nav ul {
+      list-style-type: none;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+
+    nav a {
+      color: white;
+      text-decoration: none;
+      font-weight: bold;
+      white-space: nowrap;
+    }
+
+    nav a.aktif,
+    nav a:hover {
+      color: #e6ccb2;
+      text-decoration: underline;
+    }
+
+    .btn-kahve {
+      background-color: #6f4e37;
+      color: white;
+      border: 1px solid #4a3322;
+    }
+
+    .btn-kahve:hover {
+      background-color: #563b28;
+      color: white;
+    }
+
+    .vitrin-satir {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+    }
+
+    .yan-ok {
+      width: 44px;
+      height: 84px;
+      font-size: 22px;
+    }
+
+    .gardrop {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 14px;
+      flex: 1;
+      background-color: #ede4d6;
+      border: 1px solid #6f4e37;
+      padding: 15px;
+    }
+
+    .kart-gorsel {
+      width: 100%;
+       height: 300px;
+       object-fit: contain;
+       object-position: center 20%;
+       background-color: beige;
+    }
+
+    #lunaAlani {
+      position: fixed;
+      right: 15px;
+      bottom: 15px;
+      text-align: right;
+      z-index: 999;
+    }
+
+    #lunaPanel {
+      display: none;
+      width: 280px;
+      margin-bottom: 8px;
+      text-align: left;
+      background-color: #fbf8f3;
+      border: 1px solid #6f4e37;
+    }
+
+    footer {
+      background-color: #2b2118;
+      color: white;
+      padding: 15px;
+      margin-top: 30px;
+      text-align: center;
+      font-size: 14px;
+    }
+
+    .rehber-kutu {
+  padding: 16px 24px;
+  margin-top: 16px;
+}
+
+.rehber-kutu ul {
+  padding-left: 20px;
+}
+
+  </style>
+</head>
+<body>
+  <header>
+    <h1><i class="fa-regular fa-gem"></i> Luna Dolap</h1>
+    <span class="slogan">Bir Dokunuş, Bin Duruş
+</span>
+    <nav aria-label="Ana Menü">
+      <ul>
+        <li><a href="index.html">Vitrin</a></li>
+        <li><a href="urunler.html">Giyim</a></li>
+        <li><a href="aksesuar.html">Aksesuar</a></li>
+        <li><a href="sepet.html">Sepet</a></li>
+        <li><a href="odeme.html">Ödeme</a></li>
+        <li><a href="siparis.html">Sipariş</a></li>
+        <li><a href="uyelik.html">Kişisel Bilgiler</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main class="container my-4">
+    <div class="text-center mb-3">
+      <a href="manken.html?ayin=1" target="_blank" class="btn btn-kahve fw-bold">Ayın Kombini</a>
+    </div>
+
+    <section class="vitrin-satir mb-3">
+      <button id="solOk" class="btn btn-kahve yan-ok">&lt;</button>
+      <div id="vitrinKutular" class="gardrop"></div>
+      <button id="sagOk" class="btn btn-kahve yan-ok">&gt;</button>
+    </section>
+
+    <div class="d-flex flex-wrap gap-2 justify-content-center mb-4">
+      <a href="urunler.html" class="btn btn-kahve">Kıyafet &amp; Pantolon</a>
+      <a href="aksesuar.html" class="btn btn-kahve">Aksesuar</a>
+      <a href="kapsul-dolap.html" target="_blank" class="btn btn-kahve">Kapsül Dolap</a>
+      <a href="sepet.html" class="btn btn-kahve">Sepete Geç</a>
+      <a href="odeme.html" class="btn btn-kahve">Ödemeye Geç</a>
+    </div>
+
+    <section class="card p-3 mb-4 bg-white">
+      <h2 class="h6">Hızlı Fiyat Listesi</h2>
+      <table class="table table-bordered table-striped table-sm mb-0">
+        <thead class="table-dark">
+          <tr><th>Parça</th><th>Beden</th><th>Fiyat</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Kadife Gece Kombini</td><td>S / M / L</td><td>2450 TL</td></tr>
+          <tr><td>Bej Şıklık Takımı</td><td>S / M / L</td><td>1890 TL</td></tr>
+          <tr><td>Boş Manken Tasarımı</td><td>Özel</td><td>Seçime Göre</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="card p-4 mb-3 bg-white">
+      <h2 class="h4 mb-3">Müşteri Yorumu ve Memnuniyet</h2>
+      <form id="yorumForm">
+        <div class="row g-2 mb-2">
+          <div class="col-md-6">
+            <input type="text" id="ad_soyad" class="form-control" placeholder="Adın" required>
+          </div>
+          <div class="col-md-6">
+            <select id="puan" class="form-select">
+              <option value="5">5 - Çok Memnun</option>
+              <option value="4">4 - Memnun</option>
+              <option value="3">3 - Orta</option>
+              <option value="2">2 - Az Memnun</option>
+              <option value="1">1 - Memnun Değil</option>
+            </select>
+          </div>
+        </div>
+        <input type="text" id="yorum" class="form-control mb-3" placeholder="Yorumunu yaz..." required>
+        <button type="submit" class="btn btn-kahve">Yorum Gönder</button>
+      </form>
+    </section>
+
+    <section class="card p-3 bg-white">
+      <h3 class="h6">Son Yorumlar</h3>
+      <ul id="yorumListe" class="list-group list-group-flush"></ul>
+    </section>
+  </main>
+
+  <aside id="lunaAlani">
+    <div id="lunaPanel" class="card p-2">
+      <div class="d-flex justify-content-between align-items-center mb-2">
+        <strong class="small">Luna Asistan</strong>
+        <button id="lunaKapat" type="button" class="btn btn-sm btn-kahve py-0 px-2">&times;</button>
+      </div>
+      <div id="lunaCikti" class="alert alert-secondary py-1 px-2 small mb-2">Yazabilir veya "Luna" diyebilirsin.</div>
+      <div class="input-group input-group-sm mb-2">
+        <input type="text" id="lunaGirdi" class="form-control" placeholder="Komut yaz...">
+        <button id="lunaGonderBtn" class="btn btn-kahve">Git</button>
+      </div>
+      <button id="lunaSesBtn" class="btn btn-kahve btn-sm w-100">Sesli Dinle ("Luna")</button>
+    </div>
+    <button id="lunaBtn" class="btn btn-kahve rounded-pill px-3">
+      <i class="fa-solid fa-microphone"></i> Asistan
+    </button>
+  </aside>
+
+  <section class="container my-4">
+    <h3>Vitrin &amp; Kombin Rehberi</h3>
+    <ul class="ps-4 mb-0">
+      <li>Kapsül Dolap Uyumu: Seçtiğiniz parçalar mevcut koleksiyonla kolayca kombinlenir.</li>
+      <li>Mankende Özel Tasarım: Boş manken üzerinden kendi tarzınıza göre ön izleme yapabilirsiniz.</li>
+      <li>14 Gün Koşulsuz İade: Etiketi çıkarılmamış ürünlerde ücretsiz değişim ve iade.</li>
+    </ul>
+  </section>
+
+  <footer>
+    <p>İletişim: destek@lunadolap.com | Tel: 0212 555 00 00</p>
+    <p>Adres: Kadıköy / İstanbul | Sayfa: http://localhost:3000/index.html</p>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="ortak.js"></script>
+  <script>
+    var vitrin = [
+      { ad: "Kadife Gece", fiyat: 2450, img: "img/gece_kadifesi.jpg", bos: false },
+      { ad: "Boş Manken", fiyat: 0, img: "img/bos_manken.jpg", bos: true },
+      { ad: "Bej Şıklık", fiyat: 1890, img: "img/bej_siklik.jpg", bos: false },
+      { ad: "Altın Işıltı", fiyat: 3200, img: "img/altin_isiltisi.jpg", bos: false }
+    ];
+    var sira = 0;
+
+    function ciz() {
+      var alan = document.getElementById("vitrinKutular");
+      alan.innerHTML = "";
+      for (var i = 0; i < 3; i++) {
+        var u = vitrin[(sira + i) % vitrin.length];
+        if (u.bos) {
+          alan.innerHTML +=
+            '<div class="card p-2 text-center" style="width:220px;">' +
+            '<a href="manken.html" target="_blank"><img src="' + u.img + '" alt="Boş Manken" class="kart-gorsel"></a>' +
+            '<h3 class="h6 mt-2">' + u.ad + '</h3>' +
+            '<a href="manken.html" target="_blank" class="btn btn-kahve btn-sm">Mankende Tasarla</a>' +
+            '</div>';
+        } else {
+          alan.innerHTML +=
+            '<div class="card p-2 text-center" style="width:220px;">' +
+            '<img src="' + u.img + '" alt="' + u.ad + '" class="kart-gorsel">' +
+            '<h3 class="h6 mt-2">' + u.ad + '</h3>' +
+            '<p class="mb-2"><b>' + u.fiyat + ' TL</b></p>' +
+            '<select id="b-' + i + '" class="form-select form-select-sm mb-2"><option>S</option><option>M</option><option>L</option></select>' +
+            '<button class="btn btn-kahve btn-sm" onclick="sepeteAt(\'' + u.ad + '\',' + u.fiyat + ',\'b-' + i + '\')">Sepete Ekle</button>' +
+            '</div>';
+        }
+      }
+    }
+
+    function sepeteAt(ad, fiyat, bid) {
+      var beden = document.getElementById(bid).value;
+      fetch("/api/sepet", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ urun_adi: ad + " (" + beden + ")", kategori: "Vitrin", fiyat: fiyat, adet: 1 })
+      }).then(function () { alert(ad + " sepete eklendi."); });
+    }
+
+    document.getElementById("solOk").addEventListener("click", function () {
+      sira = (sira - 1 + vitrin.length) % vitrin.length;
+      ciz();
+    });
+    document.getElementById("sagOk").addEventListener("click", function () {
+      sira = (sira + 1) % vitrin.length;
+      ciz();
+    });
+
+    function yorumYukle() {
+      fetch("/api/yorumlar")
+        .then(function (r) { return r.json(); })
+        .then(function (d) {
+          var ul = document.getElementById("yorumListe");
+          ul.innerHTML = "";
+          var liste = d.yorumlar || [];
+          for (var i = 0; i < liste.length; i++) {
+            var y = liste[i];
+            ul.innerHTML += '<li class="list-group-item"><b>' + y.ad_soyad + '</b> (' + y.puan + '/5): ' + y.yorum + '</li>';
+          }
+        });
+    }
+
+    document.getElementById("yorumForm").addEventListener("submit", function (e) {
+      e.preventDefault();
+      fetch("/api/yorumlar", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          ad_soyad: document.getElementById("ad_soyad").value,
+          puan: document.getElementById("puan").value,
+          yorum: document.getElementById("yorum").value
+        })
+      }).then(function () {
+        document.getElementById("yorumForm").reset();
+        yorumYukle();
+      });
+    });
+
+    ciz();
+   yorumYukle();
+  </script>
+   <div id="lunaPanel" style="display:none; position:fixed; right:15px; bottom:70px; width:280px; background:#fbf8f3; border:1px solid #6f4e37; padding:10px; z-index:999;">
+   <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+     <b>Luna Asistan</b>
+     <button id="lunaKapat" type="button" style="background:#6f4e37; color:#fff; border:none; padding:2px 8px;">&times;</button>
+   </div>
+   <div id="lunaCikti" style="background:#efe7dc; padding:6px; font-size:13px; margin-bottom:8px;">
+     Yazabilir veya "Luna" diyebilirsin.
+   </div>
+   <div style="display:flex; gap:6px; margin-bottom:8px;">
+     <input id="lunaGirdi" type="text" placeholder="Komut yaz..." style="flex:1; padding:5px;">
+     <button id="lunaGonderBtn" type="button" style="background:#6f4e37; color:#fff; border:none; padding:5px 10px;">Git</button>
+   </div>
+   <button id="lunaSesBtn" type="button" style="width:100%; background:#6f4e37; color:#fff; border:none; padding:6px;">
+     Sesli Dinle ("Luna")
+   </button>
+ </div>
+</body>
+</html>

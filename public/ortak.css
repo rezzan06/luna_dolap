@@ -1,0 +1,28 @@
+.btn-kahve {
+  background-color: #6f4e37;
+  color: #ffffff;
+  border: 1px solid #4a3322;
+}
+
+.btn-kahve:hover {
+  background-color: #563b28;
+  color: #ffffff;
+}
+
+#lunaAlani {
+  position: fixed;
+  right: 15px;
+  bottom: 15px;
+  z-index: 999;
+  text-align: right;
+}
+
+#lunaPanel {
+  display: none;
+  width: 280px;
+  margin-bottom: 8px;
+  padding: 10px;
+  text-align: left;
+  background-color: #fbf8f3;
+  border: 1px solid #6f4e37;
+}

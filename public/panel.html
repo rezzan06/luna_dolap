@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Yönetim Paneli</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="ortak.css">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%232b2118'/%3E%3Cpath d='M41 14a20 20 0 1 0 9 36 17 17 0 1 1-9-36z' fill='%23e6ccb2'/%3E%3C/svg%3E">
+</head>
+<body class="container py-4">
+<header>
+  <h1><i class="fa-regular fa-gem"></i> Luna Dolap</h1>
+  <span class="slogan">Bir Dokunuş, Bin Duruş</span>
+  <nav aria-label="Ana Menü">
+    <ul>
+      <li><a href="index.html">Vitrin</a></li>
+      <li><a href="urunler.html">Giyim</a></li>
+      <li><a href="aksesuar.html">Aksesuar</a></li>
+      <li><a href="sepet.html">Sepet</a></li>
+      <li><a href="odeme.html">Ödeme</a></li>
+      <li><a href="siparis.html">Sipariş</a></li>
+      <li><a href="uyelik.html">Kişisel Bilgiler</a></li>
+    </ul>
+  </nav>
+</header>
+
+  <h2 class="h5 mt-4">Ürünler</h2>
+  <table class="table table-bordered table-sm" id="tblUrunler"></table>
+
+  <h2 class="h5 mt-4">Siparişler</h2>
+  <table class="table table-bordered table-sm" id="tblSiparisler"></table>
+
+  <h2 class="h5 mt-4">Üyeler</h2>
+  <table class="table table-bordered table-sm" id="tblUyeler"></table>
+
+  <h2 class="h5 mt-4">Mesajlar</h2>
+  <table class="table table-bordered table-sm" id="tblMesajlar"></table>
+
+  <script>
+    async function sil(tablo, id) {
+      await fetch(`/api/${tablo}/${id}`, { method: "DELETE" });
+      yukle();
+    }
+
+    function tabloDoldur(id, tablo, satirlar, kolonlar) {
+      const el = document.getElementById(id);
+      if (!satirlar.length) {
+        el.innerHTML = "<tbody><tr><td class='text-muted'>Kayıt yok</td></tr></tbody>";
+        return;
+      }
+      const th = kolonlar.map(k => `<th>${k}</th>`).join("") + "<th>İşlem</th>";
+      const tb = satirlar.map(s =>
+        "<tr>" + kolonlar.map(k => `<td>${s[k] ?? ""}</td>`).join("") +
+        `<td><button class="btn btn-danger btn-sm" onclick="sil('${tablo}', ${s.id})">Sil</button></td></tr>`
+      ).join("");
+      el.innerHTML = `<thead class="table-light"><tr>${th}</tr></thead><tbody>${tb}</tbody>`;
+    }
+
+    async function yukle() {
+      const res = await fetch("/api/panel");
+      const d = await res.json();
+      if (!d.ok) return;
+      tabloDoldur("tblUrunler", "urunler", d.urunler, ["id", "ad", "kategori", "beden", "fiyat"]);
+      tabloDoldur("tblSiparisler", "siparisler", d.siparisler, ["id", "ad_soyad", "urun_adi", "adet", "adres"]);
+      tabloDoldur("tblUyeler", "uyeler", d.uyeler, ["id", "ad_soyad", "kullanici_adi", "email", "tarz"]);
+      tabloDoldur("tblMesajlar", "mesajlar", d.mesajlar, ["id", "ad_soyad", "konu", "mesaj"]);
+    }
+
+    yukle();
+  </script>
+</body>
+</html>
